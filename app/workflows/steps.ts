@@ -1,8 +1,8 @@
 import { GetObjectCommand, ListObjectsV2Command, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
-import Mux from '@mux/mux-node';
-import { PlaybackPolicy } from '@mux/mux-node/resources';
+import Mux from '@mux/ts';
+import { PlaybackPolicy } from '@mux/ts/resources';
 
 import type { DestinationPlatform, PlatformCredentials, SourcePlatform, Video } from '@/utils/store';
 
@@ -306,13 +306,13 @@ export async function transferVideoStep(
   });
 
   const config = destinationPlatform.config;
-  let input: Mux.Video.Assets.AssetCreateParams.Input[] = [{ url: video.url }];
+  let inputs: Mux.Video.Assets.InputSettings[] = [{ url: video.url }];
   if (config?.autoGenerateCaptions) {
-    input[0].generated_subtitles = [{ name: 'English', language_code: 'en' }];
+    inputs[0].generated_subtitles = [{ name: 'English', language_code: 'en' }];
   }
 
   let payload: Mux.Video.Assets.AssetCreateParams = {
-    input,
+    inputs,
     meta: { external_id: video.id, title: video.title || video.id },
     passthrough: JSON.stringify({ jobId, sourceVideoId: video.id }),
   };

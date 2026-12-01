@@ -1,6 +1,6 @@
 import { HeadBucketCommand, S3Client } from '@aws-sdk/client-s3';
 
-import Mux from '@mux/mux-node';
+import Mux from '@mux/ts';
 
 import type { PlatformCredentials } from '@/utils/store';
 
